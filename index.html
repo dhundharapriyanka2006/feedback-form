@@ -1,1 +1,1000 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FoodSaver - Save Food, Save Lives</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --green: #16864a;
+    --dark: #075c35;
+    --light: #eaf8ee;
+}
+
+body {
+    background: #fbfdfb;
+    color: #24352a;
+}
+
+/* NAVBAR */
+
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 7%;
+    background: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px #00000012;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+.logo span {
+    color: #e7a638;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    text-decoration: none;
+    color: #34463b;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: var(--green);
+}
+
+.header-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button, .btn {
+    cursor: pointer;
+    border: none;
+    font-weight: bold;
+}
+
+.login, .signup {
+    padding: 11px 19px;
+    border-radius: 7px;
+}
+
+.login {
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.signup, .green-btn {
+    background: var(--green);
+    color: white;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 590px;
+    padding: 70px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    background: linear-gradient(120deg, #eaf8ee, white);
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: var(--green);
+    font-weight: bold;
+    background: #d9f3e1;
+    padding: 10px 17px;
+    border-radius: 30px;
+    display: inline-block;
+}
+
+.hero h1 {
+    font-size: 55px;
+    line-height: 1.15;
+    margin: 25px 0;
+}
+
+.hero h1 span {
+    color: var(--green);
+}
+
+.hero p {
+    color: #68766d;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.btn {
+    padding: 14px 22px;
+    border-radius: 7px;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.green-btn {
+    background: var(--green);
+}
+
+.white-btn {
+    background: white;
+    color: var(--green);
+    border: 1px solid var(--green);
+}
+
+.hero img {
+    width: 43%;
+    max-width: 470px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 10px solid white;
+    box-shadow: 0 10px 30px #00000015;
+}
+
+/* COMMON SECTIONS */
+
+section:not(.hero) {
+    padding: 75px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.heading span {
+    color: var(--green);
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.heading h2 {
+    font-size: 34px;
+    margin: 12px 0;
+}
+
+.heading p {
+    color: #718077;
+    line-height: 1.7;
+}
+
+/* ABOUT */
+
+.cards, .steps, .food-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 5px 25px #0000000d;
+    transition: 0.3s;
+}
+
+.card:hover, .food-card:hover {
+    transform: translateY(-7px);
+}
+
+.card .emoji {
+    font-size: 43px;
+    margin-bottom: 15px;
+}
+
+.card p {
+    color: #718077;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-top: 10px;
+}
+
+/* HOW IT WORKS */
+
+#how {
+    background: var(--light);
+}
+
+/* FOOD */
+
+.food-card {
+    background: white;
+    overflow: hidden;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #00000010;
+    transition: 0.3s;
+}
+
+.food-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.food-info {
+    padding: 20px;
+}
+
+.food-info h3 {
+    margin: 12px 0;
+}
+
+.food-info p {
+    color: #718077;
+    font-size: 13px;
+    margin: 9px 0;
+}
+
+.available {
+    color: var(--green);
+    background: var(--light);
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.food-info button {
+    width: 100%;
+    padding: 12px;
+    background: var(--green);
+    color: white;
+    border-radius: 7px;
+    margin-top: 12px;
+}
+
+/* DONATION FORM */
+
+#donate {
+    background: #eaf8ee;
+}
+
+.donation-container {
+    max-width: 750px;
+    margin: auto;
+    background: white;
+    padding: 35px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px #00000010;
+}
+
+#donationForm {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #dce5dd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus, select:focus, textarea:focus {
+    border-color: var(--green);
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    grid-column: 1 / -1;
+    background: var(--green);
+    color: white;
+    padding: 15px;
+    border-radius: 7px;
+    font-size: 15px;
+}
+
+#donationMessage {
+    text-align: center;
+    color: var(--green);
+    margin-top: 18px;
+    font-weight: bold;
+}
+
+/* DONATION BANNER */
+
+.banner {
+    background: linear-gradient(120deg, #075c35, #1b9b58);
+    color: white;
+    margin: 40px 8%;
+    padding: 45px;
+    border-radius: 15px;
+    text-align: center;
+}
+
+.banner h2 {
+    font-size: 30px;
+}
+
+.banner p {
+    margin: 12px 0 20px;
+}
+
+/* CONTACT */
+
+.contact-form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.contact-form button {
+    padding: 14px;
+    background: var(--green);
+    color: white;
+    border-radius: 7px;
+}
+
+/* FOOTER */
+
+footer {
+    background: #102b1d;
+    color: white;
+    text-align: center;
+    padding: 40px 15px;
+}
+
+footer p {
+    margin-top: 12px;
+    color: #c5d7ca;
+    font-size: 13px;
+}
+
+/* MODAL */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #000000a8;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-box {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 13px;
+    position: relative;
+}
+
+.modal-box h2 {
+    color: var(--dark);
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #718077;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.modal-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.modal-submit {
+    background: var(--green);
+    color: white;
+    padding: 14px;
+    border-radius: 7px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    font-size: 27px;
+    background: none;
+}
+
+.switch {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 13px;
+}
+
+.switch a {
+    color: var(--green);
+    font-weight: bold;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+    header {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero img {
+        width: 80%;
+    }
+
+    .cards, .steps, .food-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 550px) {
+    nav {
+        gap: 12px;
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .cards, .steps, .food-grid {
+        grid-template-columns: 1fr;
+    }
+
+    #donationForm {
+        grid-template-columns: 1fr;
+    }
+
+    .full, .submit-btn {
+        grid-column: 1;
+    }
+
+    .donation-container {
+        padding: 20px;
+    }
+
+    section:not(.hero) {
+        padding: 55px 6%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">Food<span>Saver.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#how">How It Works</a>
+        <a href="#food">Food</a>
+        <a href="#donate">Donate</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-buttons">
+        <button class="login" onclick="openModal('loginModal')">Login</button>
+        <button class="signup" onclick="openModal('signupModal')">Sign Up</button>
+    </div>
+</header>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <span class="tag">🌱 Together for a Better Tomorrow</span>
+
+        <h1>Save Food.<br><span>Share Hope.</span><br>Reduce Waste.</h1>
+
+        <p>
+            Millions of people need food while tons of food are wasted
+            every day. Join FoodSaver and help connect surplus food
+            with people who need it.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#food" class="btn green-btn">Explore Food</a>
+            <a href="#donate" class="btn white-btn">Donate Food +</a>
+        </div>
+    </div>
+
+    <img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=900"
+         alt="Fresh healthy food">
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+    <div class="heading">
+        <span>ABOUT US</span>
+        <h2>Every Meal Deserves a Second Chance</h2>
+        <p>Our mission is to reduce food waste and help people.</p>
+    </div>
+
+    <div class="cards">
+        <div class="card">
+            <div class="emoji">🍲</div>
+            <h3>Reduce Food Waste</h3>
+            <p>Prevent perfectly good food from being thrown away.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🤝</div>
+            <h3>Share Food</h3>
+            <p>Connect donors with people and organizations in need.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🌍</div>
+            <h3>Save Environment</h3>
+            <p>Help create a cleaner and greener environment.</p>
+        </div>
+    </div>
+</section>
+
+<!-- HOW IT WORKS -->
+
+<section id="how">
+    <div class="heading">
+        <span>HOW IT WORKS</span>
+        <h2>Three Simple Steps</h2>
+        <p>Food donation made easy.</p>
+    </div>
+
+    <div class="steps">
+        <div class="card">
+            <div class="emoji">📝</div>
+            <h3>01. Register</h3>
+            <p>Create your account on FoodSaver.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">🥗</div>
+            <h3>02. Share Food</h3>
+            <p>Add food details, quantity and location.</p>
+        </div>
+
+        <div class="card">
+            <div class="emoji">❤️</div>
+            <h3>03. Help People</h3>
+            <p>Connect with recipients and arrange collection.</p>
+        </div>
+    </div>
+</section>
+
+<!-- AVAILABLE FOOD -->
+
+<section id="food">
+    <div class="heading">
+        <span>FOOD SHARING</span>
+        <h2>Recently Added Food</h2>
+        <p>Discover food shared by our community.</p>
+    </div>
+
+    <div class="food-grid" id="foodGrid">
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=700" alt="Salad">
+            <div class="food-info">
+                <span class="available">Available</span>
+                <h3>Fresh Vegetable Salad</h3>
+                <p>📍 Community Food Center</p>
+                <p>🍽 10 Meals</p>
+                <button onclick="claimFood('Fresh Vegetable Salad')">Request Food</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=700" alt="Bread">
+            <div class="food-info">
+                <span class="available">Available</span>
+                <h3>Fresh Bread</h3>
+                <p>📍 Local Bakery</p>
+                <p>🍽 20 Packs</p>
+                <button onclick="claimFood('Fresh Bread')">Request Food</button>
+            </div>
+        </div>
+
+        <div class="food-card">
+            <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=700" alt="Healthy meal">
+            <div class="food-info">
+                <span class="available">Available</span>
+                <h3>Healthy Food Bowl</h3>
+                <p>📍 Green Restaurant</p>
+                <p>🍽 8 Meals</p>
+                <button onclick="claimFood('Healthy Food Bowl')">Request Food</button>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- DONATION FORM -->
+
+<section id="donate">
+
+    <div class="heading">
+        <span>MAKE A DIFFERENCE</span>
+        <h2>Donate Your Extra Food 🍲</h2>
+        <p>Fill in your details and share food with someone in need.</p>
+    </div>
+
+    <div class="donation-container">
+
+        <form id="donationForm" onsubmit="submitDonation(event)">
+
+            <div class="form-group">
+                <label>Donor Name</label>
+                <input type="text" id="donorName" placeholder="Enter your name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="donorEmail" placeholder="Enter your email" required>
+            </div>
+
+            <div class="form-group">
+                <label>Food Name</label>
+                <input type="text" id="foodName" placeholder="Example: Rice, Bread" required>
+            </div>
+
+            <div class="form-group">
+                <label>Food Category</label>
+                <select id="foodCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Cooked Food</option>
+                    <option>Fruits</option>
+                    <option>Vegetables</option>
+                    <option>Bakery Items</option>
+                    <option>Packaged Food</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Food Quantity</label>
+                <input type="number" id="foodQuantity" min="1" placeholder="Quantity" required>
+            </div>
+
+            <div class="form-group">
+                <label>Food Unit</label>
+                <select id="foodUnit" required>
+                    <option value="">Select Unit</option>
+                    <option>Meals</option>
+                    <option>Kg</option>
+                    <option>Packets</option>
+                    <option>Boxes</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Pickup Location</label>
+                <input type="text" id="foodLocation" placeholder="Enter location" required>
+            </div>
+
+            <div class="form-group">
+                <label>Preparation Date</label>
+                <input type="date" id="foodDate" required>
+            </div>
+
+            <div class="form-group full">
+                <label>Food Description</label>
+                <textarea id="foodDescription" rows="4"
+                placeholder="Describe your food and storage conditions" required></textarea>
+            </div>
+
+            <button class="submit-btn" type="submit">
+                Submit Food Donation ❤️
+            </button>
+
+        </form>
+
+        <p id="donationMessage"></p>
+    </div>
+</section>
+
+<!-- BANNER -->
+
+<div class="banner">
+    <h2>Have Extra Food?</h2>
+    <p>Don't throw it away. Someone may need it.</p>
+    <a href="#donate" class="btn white-btn">Start Donating →</a>
+</div>
+
+<!-- CONTACT -->
+
+<section id="contact">
+    <div class="heading">
+        <span>CONTACT US</span>
+        <h2>Let's Make a Difference Together</h2>
+        <p>Send us your questions and suggestions.</p>
+    </div>
+
+    <form class="contact-form" onsubmit="sendMessage(event)">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+    </form>
+</section>
+
+<!-- FOOTER -->
+
+<footer>
+    <div class="logo" style="color:white">Food<span>Saver.</span></div>
+    <p>Save Food. Share Hope. Reduce Waste. 💚</p>
+    <p>© 2026 FoodSaver. All Rights Reserved.</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2>Welcome Back!</h2>
+        <p>Login to your FoodSaver account.</p>
+
+        <form onsubmit="loginUser(event)">
+            <input type="email" id="loginEmail" placeholder="Email Address" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button class="modal-submit">Login</button>
+        </form>
+
+        <div class="switch">
+            Don't have an account?
+            <a href="#" onclick="switchModal('signupModal')">Sign Up</a>
+        </div>
+    </div>
+</div>
+
+<!-- SIGNUP MODAL -->
+
+<div class="modal" id="signupModal">
+    <div class="modal-box">
+        <button class="close" onclick="closeModal()">×</button>
+
+        <h2>Create Account</h2>
+        <p>Join our FoodSaver community.</p>
+
+        <form onsubmit="signupUser(event)">
+            <input type="text" id="signupName" placeholder="Full Name" required>
+            <input type="email" id="signupEmail" placeholder="Email Address" required>
+            <input type="password" id="signupPassword" placeholder="Create Password" minlength="6" required>
+            <button class="modal-submit">Create Account</button>
+        </form>
+
+        <div class="switch">
+            Already have an account?
+            <a href="#" onclick="switchModal('loginModal')">Login</a>
+        </div>
+    </div>
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+// MODAL FUNCTIONS
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+}
+
+function closeModal() {
+    document.querySelectorAll(".modal").forEach(modal => {
+        modal.style.display = "none";
+    });
+}
+
+function switchModal(id) {
+    closeModal();
+    openModal(id);
+}
+
+window.addEventListener("click", function(event) {
+    if (event.target.classList.contains("modal")) {
+        closeModal();
+    }
+});
+
+// SIGNUP
+
+let users = [];
+
+function signupUser(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("signupName").value.trim();
+    let email = document.getElementById("signupEmail").value.trim();
+    let password = document.getElementById("signupPassword").value;
+
+    if (users.some(user => user.email === email)) {
+        alert("Email already registered. Please login.");
+        return;
+    }
+
+    users.push({
+        name: name,
+        email: email,
+        password: password
+    });
+
+    alert("Account created successfully!");
+
+    event.target.reset();
+    switchModal("loginModal");
+}
+
+// LOGIN
+
+function loginUser(event) {
+    event.preventDefault();
+
+    let email = document.getElementById("loginEmail").value.trim();
+    let password = document.getElementById("loginPassword").value;
+
+    let user = users.find(
+        u => u.email === email && u.password === password
+    );
+
+    if (user) {
+        alert("Welcome " + user.name + "! Login successful.");
+        closeModal();
+        event.target.reset();
+    } else {
+        alert("Invalid details. Please sign up first.");
+    }
+}
+
+// DONATION SUBMISSION
+
+function submitDonation(event) {
+    event.preventDefault();
+
+    let donor = document.getElementById("donorName").value;
+    let food = document.getElementById("foodName").value;
+    let category = document.getElementById("foodCategory").value;
+    let quantity = document.getElementById("foodQuantity").value;
+    let unit = document.getElementById("foodUnit").value;
+    let location = document.getElementById("foodLocation").value;
+    let date = document.getElementById("foodDate").value;
+
+    let card = document.createElement("div");
+    card.className = "food-card";
+
+    let info = document.createElement("div");
+    info.className = "food-info";
+
+    let status = document.createElement("span");
+    status.className = "available";
+    status.textContent = "Available";
+
+    let title = document.createElement("h3");
+    title.textContent = food;
+
+    let details = document.createElement("p");
+    details.textContent = "Category: " + category;
+
+    let quantityInfo = document.createElement("p");
+    quantityInfo.textContent = "Quantity: " + quantity + " " + unit;
+
+    let locationInfo = document.createElement("p");
+    locationInfo.textContent = "Location: " + location;
+
+    let dateInfo = document.createElement("p");
+    dateInfo.textContent = "Preparation date: " + date;
+
+    let button = document.createElement("button");
+    button.textContent = "Request Food";
+    button.onclick = function() {
+        claimFood(food);
+    };
+
+    info.append(status, title, details, quantityInfo,
+                locationInfo, dateInfo, button);
+
+    card.appendChild(info);
+    document.getElementById("foodGrid").appendChild(card);
+
+    document.getElementById("donationMessage").textContent =
+        "Thank you " + donor + "! Your food donation has been listed.";
+
+    event.target.reset();
+
+    document.getElementById("food").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// REQUEST FOOD
+
+function claimFood(food) {
+    alert("You selected " + food +
+          ". Please contact the donor to arrange safe collection.");
+}
+
+// CONTACT FORM
+
+function sendMessage(event) {
+    event.preventDefault();
+    alert("Thank you! Your message has been received.");
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
+
