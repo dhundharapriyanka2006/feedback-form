@@ -1,10 +1,178 @@
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login & Sign Up</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #0f766e, #164e63);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    background: white;
+    width: 360px;
+    padding: 35px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+h2 {
+    margin-bottom: 20px;
+    color: #164e63;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin: 10px 0;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 12px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.login {
+    background: #0f766e;
+    color: white;
+}
+
+.signup {
+    background: #164e63;
+    color: white;
+}
+
+.home {
+    background: #e5e7eb;
+    color: #164e63;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Welcome Back!</h2>
+    <p>Login or create your account</p>
+
+    <input type="email" id="email" placeholder="Enter Email">
+
+    <input type="password" id="password"
+    placeholder="Enter Password">
+
+    <button class="login" onclick="login()">
+        Login
+    </button>
+
+    <button class="signup" onclick="signup()">
+        Sign Up
+    </button>
+
+    <button class="home" onclick="goHome()">
+        Go to Home
+    </button>
+
+    <p id="message"></p>
+
+</div>
+
+<script type="module">
+
+import { initializeApp }
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+
+import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword
+}
+from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+
 const firebaseConfig = {
-  apiKey: "AIzaSyCMi59qqF2hn5a_lnXQydEHaN-vnx_L3mE",
-  authDomain: "my---first-website.firebaseapp.com",
-  projectId: "my---first-website",
-  storageBucket: "my---first-website.firebasestorage.app",
-  messagingSenderId: "461174732461",
-  appId: "1:461174732461:web:3fd5a3e03cf569ccf13824",
-  measurementId: "G-DJ74RB9LX2"
+    apiKey: "YOUR_API_KEY",
+    authDomain: "my---first-website.firebaseapp.com",
+    projectId: "my---first-website",
+    storageBucket: "my---first-website.firebasestorage.app",
+    messagingSenderId: "461174732461",
+    appId: "1:461174732461:web:3fd5a3e03cf569ccf13824",
+    measurementId: "G-DJ74RB9LX2"
 };
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+
+window.signup = async function() {
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        await createUserWithEmailAndPassword(auth, email, password);
+
+        document.getElementById("message").innerText =
+        "Account created successfully!";
+
+        window.location.href = "index.html";
+
+    } catch(error) {
+        document.getElementById("message").innerText =
+        error.message;
+    }
+};
+
+window.login = async function() {
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    try {
+        await signInWithEmailAndPassword(auth, email, password);
+
+        window.location.href = "index.html";
+
+    } catch(error) {
+        document.getElementById("message").innerText =
+        error.message;
+    }
+};
+
+window.goHome = function() {
+    window.location.href = "index.html";
+};
+
+</script>
+
+</body>
+</html>
