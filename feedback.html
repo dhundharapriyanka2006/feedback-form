@@ -1,1 +1,136 @@
 
+<section id="feedback">
+
+<style>
+.feedback-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 30px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 5px 25px #00000015;
+}
+
+#feedbackForm {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+#feedbackForm input,
+#feedbackForm select,
+#feedbackForm textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+}
+
+#feedbackForm button {
+    padding: 14px;
+    background: #16864a;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#feedbackMessage {
+    text-align: center;
+    margin-top: 15px;
+    color: #16864a;
+}
+</style>
+
+<div class="heading">
+    <span>YOUR OPINION MATTERS</span>
+    <h2>Share Your Feedback 💚</h2>
+    <p>Help us improve FoodSaver.</p>
+</div>
+
+<div class="feedback-container">
+
+    <form id="feedbackForm">
+
+        <input type="text"
+               id="feedbackName"
+               placeholder="Your Name"
+               required>
+
+        <input type="email"
+               id="feedbackEmail"
+               placeholder="Your Email"
+               required>
+
+        <select id="feedbackRating" required>
+            <option value="">Select Rating</option>
+            <option value="5">⭐⭐⭐⭐⭐ Excellent</option>
+            <option value="4">⭐⭐⭐⭐ Very Good</option>
+            <option value="3">⭐⭐⭐ Good</option>
+            <option value="2">⭐⭐ Fair</option>
+            <option value="1">⭐ Needs Improvement</option>
+        </select>
+
+        <textarea id="feedbackText"
+                  rows="5"
+                  placeholder="Write your feedback..."
+                  required></textarea>
+
+        <button type="submit">Submit Feedback ❤️</button>
+
+        <p id="feedbackMessage"></p>
+
+    </form>
+
+</div>
+
+<script>
+const scriptURL = "https://script.google.com/macros/s/AKfycbwUchMcSYVvQqpK9LQzyDPmtcXLi8xvsA6aR4mCnMh-SFYRXRjmWWSofLUgwxshw_kj/exec";
+
+document.getElementById("feedbackForm")
+.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const message = document.getElementById("feedbackMessage");
+    const button = this.querySelector("button");
+
+    const data = new URLSearchParams();
+
+    data.append("name",
+        document.getElementById("feedbackName").value);
+
+    data.append("email",
+        document.getElementById("feedbackEmail").value);
+
+    data.append("rating",
+        document.getElementById("feedbackRating").value);
+
+    data.append("feedback",
+        document.getElementById("feedbackText").value);
+
+    button.disabled = true;
+    message.innerText = "Submitting...";
+
+    try {
+        await fetch(scriptURL, {
+            method: "POST",
+            mode: "no-cors",
+            body: data
+        });
+
+        message.innerText = "Thank you for your feedback!";
+
+        this.reset();
+
+    } catch(error) {
+        message.innerText = "Submission failed. Try again.";
+    }
+
+    button.disabled = false;
+});
+</script>
+
+</section>
+
